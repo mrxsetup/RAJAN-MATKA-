@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from rajanmatka.net/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 23 Dec 2025 16:37:09 GMT -->
+<!-- Added by HTTrack -->
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<!-- /Added by HTTrack -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajan Matka - Official App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #008B8B;
+            --primary-dark: #006666;
+            --primary-light: #00A3A3;
+            --secondary-color: #FFD700;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Mobile Sidebar */
+
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: left 0.3s ease;
+            padding: 80px 20px 20px;
+        }
+
+        .mobile-sidebar.active {
+            left: 0;
+        }
+
+        .mobile-sidebar .nav-links {
+            flex-direction: column;
+            display: flex;
+        }
+
+        .mobile-sidebar .nav-links li {
+            margin: 0 0 20px 0;
+        }
+
+        .mobile-sidebar .nav-links a {
+            font-size: 18px;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .download-btn i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        /* Bonus Animation for Download Buttons */
+
+        .bonus-animation {
+            animation: bonusGlow 2s infinite, bounce 3s infinite;
+        }
+
+        @keyframes bonusGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 5px var(--secondary-color), 0 0 10px var(--secondary-color);
+            }
+            50% {
+                box-shadow: 0 0 15px var(--secondary-color), 0 0 30px var(--secondary-color);
+            }
+        }
+
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Features Section */
+
+        .features {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 139, 139, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon i {
+            font-size: 30px;
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Results Section */
+
+        .results {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .market-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .market-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .market-header h3 {
+            font-size: 20px;
+        }
+
+        .market-body {
+            padding: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-date {
+            color: var(--text-light);
+        }
+
+        .result-numbers {
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .jodi-digit {
+            font-size: 14px;
+            color: var(--text-light);
+            background-color: rgba(0, 139, 139, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* How to Play */
+
+        .how-to-play {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Sticky Download Button */
+
+        .sticky-download {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .sticky-download-btn {
+            display: flex;
+            align-items: center;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sticky-download-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .sticky-download-btn i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        /* Floating Social Buttons */
+
+        .floating-social {
+            position: fixed;
+            right: 20px;
+            bottom: 120px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .floating-social a {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .floating-social a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .floating-social img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Notification Bar */
+
+        .notification-bar {
+            position: fixed;
+            bottom: 90px;
+            left: 0;
+            right: 0;
+            background-color: #d32f2f;
+            color: white;
+            padding: 12px 20px;
+            z-index: 998;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.5s ease-out;
+            border-radius: 40px 20px 40px 20px;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-text {
+            font-weight: 500;
+            font-size: 16px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .close-notification {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .close-notification:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Styles */
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero h2 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .section-title h2 {
+                font-size: 30px;
+            }
+            .download-btn,
+            .sticky-download-btn {
+                padding: 15px 25px;
+                font-size: 18px;
+            }
+            .notification-text {
+                font-size: 14px;
+                padding-right: 10px;
+            }
+            .floating-social {
+                right: 15px;
+                bottom: 100px;
+                gap: 12px;
+            }
+            .floating-social a {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+    <!-- Meta Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1172749598307963');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1172749598307963&ev=PageView&noscript=1"
+/></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Rajan <span>Matka</span></h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-to-play">How to Play</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar">
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-to-play">How to Play</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Play Rajan Matka & Win Big!</h2>
+                <p>Download our official app now and get access to all markets, live results, and exclusive features.
+                </p>
+                <a href="apk/rajanmatka.apk" class="download-btn bonus-animation" download>
+                    <i class="fas fa-download"></i> Download APK
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>App Features</h2>
+                <p>Discover why thousands of players choose Rajan Matka</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Live Results</h3>
+                    <p>Get instant updates on all market results as they happen</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Market Analysis</h3>
+                    <p>Access detailed charts and patterns to make informed decisions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Safe</h3>
+                    <p>Your data and transactions are protected with advanced security</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>User Friendly</h3>
+                    <p>Simple and intuitive interface designed for all users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results" id="results">
+        <div class="container">
+            <div class="section-title">
+                <h2>Latest Results</h2>
+                <p>Check the most recent results from different markets</p>
+            </div>
+            <div class="results-container" id="results-container">
+                <!-- Results will be loaded dynamically from database -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Play Section -->
+    <section class="how-to-play" id="how-to-play">
+        <div class="container">
+            <div class="section-title">
+                <h2>How to Play</h2>
+                <p>Simple steps to start playing and winning</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Download App</h3>
+                    <p>Get the Rajan Matka APK from our official website</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Register</h3>
+                    <p>Create your account with simple registration process</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Choose Market</h3>
+                    <p>Select from various markets and place your bids</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Win Big</h3>
+                    <p>Check results and claim your winnings instantly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Rajan Matka</h3>
+                    <p>The most trusted and popular Matka gaming platform with thousands of satisfied players.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-to-play">How to Play</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Markets</h3>
+                    <ul class="footer-links" id="footer-markets">
+                        <!-- Markets will be loaded dynamically from database -->
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li class="contact-info"><i class="fas fa-envelope"></i> support@rajanmatka.com</li>
+                        <li class="contact-info"><i class="fas fa-phone"></i> <span id="whatsapp-number">+91 98765
+                                43210</span></li>
+                        <li class="contact-info"><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Rajan Matka. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social Buttons -->
+    <div class="floating-social">
+        <a href="https://wa.me/918503982667" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+            <img src="wp.png" alt="WhatsApp">
+        </a>
+        <a href="https://t.me/rajanmatkaa" target="_blank" rel="noopener noreferrer" title="Telegram">
+            <img src="tg.png" alt="Telegram">
+        </a>
+    </div>
+
+    <!-- Notification Bar -->
+    <div class="notification-bar" id="notificationBar">
+        <div class="notification-text">If you want to earn more download now 👇 </div>
+        <button class="close-notification" id="closeNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Sticky Download Button -->
+    <div class="sticky-download">
+        <a href="apk/rajanmatka.apk" class="sticky-download-btn bonus-animation" download>
+            <i class="fas fa-download"></i> Download APK
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.mobile-sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking overlay
+        document.querySelector('.overlay').addEventListener('click', function() {
+            document.querySelector('.mobile-sidebar').classList.remove('active');
+            this.classList.remove('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    document.querySelector('.mobile-sidebar').classList.remove('active');
+                    document.querySelector('.overlay').classList.remove('active');
+                }
+            });
+        });
+
+        // Close notification bar
+        document.getElementById('closeNotification').addEventListener('click', function() {
+            document.getElementById('notificationBar').style.display = 'none';
+        });
+
+        // Make all buttons except call and whatsapp download the APK
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add download functionality to all buttons except specific ones
+            document.querySelectorAll('a:not([href*="tel"]):not([href*="wa.me"]):not([href*="whatsapp"]):not([href*="#"]):not([href*="apk/"])').forEach(link => {
+                if (!link.href.includes('tel:') && !link.href.includes('wa.html') && !link.href.includes('whatsapp')) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        window.location.href = 'apk/rajanmatka.apk';
+                    });
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        // Populate markets in footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const footerMarkets = document.getElementById('footer-markets');
+            const games = [{
+                "id": 21,
+                "name": "KARNATAKA DAY"
+            }, {
+                "id": 22,
+                "name": "MILAN MORNING "
+            }, {
+                "id": 23,
+                "name": "KALYAN MORNING "
+            }, {
+                "id": 24,
+                "name": "MADHUR MORNING "
+            }, {
+                "id": 25,
+                "name": "SRIDEVI "
+            }, {
+                "id": 26,
+                "name": "TIME BAZAR "
+            }, {
+                "id": 27,
+                "name": "MADHUR DAY "
+            }, {
+                "id": 28,
+                "name": "RAJAN DAY "
+            }, {
+                "id": 29,
+                "name": "MILAN DAY "
+            }, {
+                "id": 30,
+                "name": "RAJDHANI DAY "
+            }, {
+                "id": 31,
+                "name": "SUPREME DAY "
+            }, {
+                "id": 32,
+                "name": "KALYAN"
+            }, {
+                "id": 33,
+                "name": "SRIDEVI NIGHT "
+            }, {
+                "id": 34,
+                "name": "MADHUR NIGHT "
+            }, {
+                "id": 35,
+                "name": "SUPREME NIGHT "
+            }, {
+                "id": 36,
+                "name": "MILAN NIGHT "
+            }, {
+                "id": 37,
+                "name": "KALYAN NIGHT "
+            }, {
+                "id": 38,
+                "name": "RAJDHANI NIGHT "
+            }, {
+                "id": 39,
+                "name": "MAIN BAZAR"
+            }];
+
+            games.forEach(game => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#';
+                a.textContent = game.name;
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = 'apk/rajanmatka.apk';
+                });
+                li.appendChild(a);
+                footerMarkets.appendChild(li);
+            });
+
+            // Populate results
+            const resultsContainer = document.getElementById('results-container');
+            const results = [{
+                "id": 4370,
+                "game_id": 32,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "445",
+                "close_panna": "558",
+                "open_digit": "3",
+                "close_digit": "8",
+                "jodi_digit": "38",
+                "declared_at": "2025-12-23 18:10:41",
+                "declared_by": 1,
+                "game_name": "KALYAN"
+            }, {
+                "id": 4363,
+                "game_id": 23,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "228",
+                "close_panna": "380",
+                "open_digit": "2",
+                "close_digit": "1",
+                "jodi_digit": "21",
+                "declared_at": "2025-12-23 13:00:44",
+                "declared_by": 1,
+                "game_name": "KALYAN MORNING "
+            }, {
+                "id": 4375,
+                "game_id": 37,
+                "result_date": "2025-12-23",
+                "session": "open",
+                "open_panna": "466",
+                "close_panna": null,
+                "open_digit": "6",
+                "close_digit": null,
+                "jodi_digit": null,
+                "declared_at": "2025-12-23 21:44:24",
+                "declared_by": 73,
+                "game_name": "KALYAN NIGHT "
+            }, {
+                "id": 4359,
+                "game_id": 21,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "569",
+                "close_panna": "168",
+                "open_digit": "0",
+                "close_digit": "5",
+                "jodi_digit": "05",
+                "declared_at": "2025-12-23 11:43:09",
+                "declared_by": 1,
+                "game_name": "KARNATAKA DAY"
+            }, {
+                "id": 4365,
+                "game_id": 27,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "470",
+                "close_panna": "569",
+                "open_digit": "1",
+                "close_digit": "0",
+                "jodi_digit": "10",
+                "declared_at": "2025-12-23 14:44:16",
+                "declared_by": 1,
+                "game_name": "MADHUR DAY "
+            }, {
+                "id": 4362,
+                "game_id": 24,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "259",
+                "close_panna": "157",
+                "open_digit": "6",
+                "close_digit": "3",
+                "jodi_digit": "63",
+                "declared_at": "2025-12-23 12:45:57",
+                "declared_by": 1,
+                "game_name": "MADHUR MORNING "
+            }, {
+                "id": 4372,
+                "game_id": 34,
+                "result_date": "2025-12-23",
+                "session": "open",
+                "open_panna": "378",
+                "close_panna": null,
+                "open_digit": "8",
+                "close_digit": null,
+                "jodi_digit": null,
+                "declared_at": "2025-12-23 20:40:16",
+                "declared_by": 1,
+                "game_name": "MADHUR NIGHT "
+            }, {
+                "id": 4377,
+                "game_id": 39,
+                "result_date": "2025-12-23",
+                "session": "open",
+                "open_panna": "477",
+                "close_panna": null,
+                "open_digit": "8",
+                "close_digit": null,
+                "jodi_digit": null,
+                "declared_at": "2025-12-23 22:03:50",
+                "declared_by": 73,
+                "game_name": "MAIN BAZAR"
+            }, {
+                "id": 4367,
+                "game_id": 29,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "359",
+                "close_panna": "370",
+                "open_digit": "7",
+                "close_digit": "0",
+                "jodi_digit": "70",
+                "declared_at": "2025-12-23 17:13:57",
+                "declared_by": 1,
+                "game_name": "MILAN DAY "
+            }, {
+                "id": 4360,
+                "game_id": 22,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "224",
+                "close_panna": "567",
+                "open_digit": "8",
+                "close_digit": "8",
+                "jodi_digit": "88",
+                "declared_at": "2025-12-23 11:42:54",
+                "declared_by": 1,
+                "game_name": "MILAN MORNING "
+            }, {
+                "id": 4374,
+                "game_id": 36,
+                "result_date": "2025-12-23",
+                "session": "open",
+                "open_panna": "450",
+                "close_panna": null,
+                "open_digit": "9",
+                "close_digit": null,
+                "jodi_digit": null,
+                "declared_at": "2025-12-23 21:12:12",
+                "declared_by": 1,
+                "game_name": "MILAN NIGHT "
+            }, {
+                "id": 4366,
+                "game_id": 28,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "568",
+                "close_panna": "118",
+                "open_digit": "9",
+                "close_digit": "0",
+                "jodi_digit": "90",
+                "declared_at": "2025-12-23 15:09:23",
+                "declared_by": 1,
+                "game_name": "RAJAN DAY "
+            }, {
+                "id": 4368,
+                "game_id": 30,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "680",
+                "close_panna": "248",
+                "open_digit": "4",
+                "close_digit": "4",
+                "jodi_digit": "44",
+                "declared_at": "2025-12-23 17:21:22",
+                "declared_by": 1,
+                "game_name": "RAJDHANI DAY "
+            }, {
+                "id": 4376,
+                "game_id": 38,
+                "result_date": "2025-12-23",
+                "session": "open",
+                "open_panna": "160",
+                "close_panna": null,
+                "open_digit": "7",
+                "close_digit": null,
+                "jodi_digit": null,
+                "declared_at": "2025-12-23 21:44:40",
+                "declared_by": 73,
+                "game_name": "RAJDHANI NIGHT "
+            }, {
+                "id": 4361,
+                "game_id": 25,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "170",
+                "close_panna": "256",
+                "open_digit": "8",
+                "close_digit": "3",
+                "jodi_digit": "83",
+                "declared_at": "2025-12-23 12:45:27",
+                "declared_by": 1,
+                "game_name": "SRIDEVI "
+            }, {
+                "id": 4371,
+                "game_id": 33,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "479",
+                "close_panna": "248",
+                "open_digit": "0",
+                "close_digit": "4",
+                "jodi_digit": "04",
+                "declared_at": "2025-12-23 20:28:13",
+                "declared_by": 1,
+                "game_name": "SRIDEVI NIGHT "
+            }, {
+                "id": 4369,
+                "game_id": 31,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "300",
+                "close_panna": "248",
+                "open_digit": "3",
+                "close_digit": "4",
+                "jodi_digit": "34",
+                "declared_at": "2025-12-23 17:49:54",
+                "declared_by": 1,
+                "game_name": "SUPREME DAY "
+            }, {
+                "id": 4373,
+                "game_id": 35,
+                "result_date": "2025-12-23",
+                "session": "open",
+                "open_panna": "127",
+                "close_panna": null,
+                "open_digit": "0",
+                "close_digit": null,
+                "jodi_digit": null,
+                "declared_at": "2025-12-23 20:54:32",
+                "declared_by": 1,
+                "game_name": "SUPREME NIGHT "
+            }, {
+                "id": 4364,
+                "game_id": 26,
+                "result_date": "2025-12-23",
+                "session": "close",
+                "open_panna": "679",
+                "close_panna": "224",
+                "open_digit": "2",
+                "close_digit": "8",
+                "jodi_digit": "28",
+                "declared_at": "2025-12-23 14:12:59",
+                "declared_by": 1,
+                "game_name": "TIME BAZAR "
+            }, {
+                "id": 4351,
+                "game_id": 32,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "157",
+                "close_panna": "238",
+                "open_digit": "3",
+                "close_digit": "3",
+                "jodi_digit": "33",
+                "declared_at": "2025-12-22 18:17:27",
+                "declared_by": 1,
+                "game_name": "KALYAN"
+            }, {
+                "id": 4343,
+                "game_id": 23,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "378",
+                "close_panna": "789",
+                "open_digit": "8",
+                "close_digit": "4",
+                "jodi_digit": "84",
+                "declared_at": "2025-12-22 12:53:48",
+                "declared_by": 1,
+                "game_name": "KALYAN MORNING "
+            }, {
+                "id": 4356,
+                "game_id": 37,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "468",
+                "close_panna": "457",
+                "open_digit": "8",
+                "close_digit": "6",
+                "jodi_digit": "86",
+                "declared_at": "2025-12-22 23:48:25",
+                "declared_by": 2677,
+                "game_name": "KALYAN NIGHT "
+            }, {
+                "id": 4339,
+                "game_id": 21,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "780",
+                "close_panna": "330",
+                "open_digit": "5",
+                "close_digit": "6",
+                "jodi_digit": "56",
+                "declared_at": "2025-12-22 11:30:14",
+                "declared_by": 1,
+                "game_name": "KARNATAKA DAY"
+            }, {
+                "id": 4345,
+                "game_id": 27,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "135",
+                "close_panna": "446",
+                "open_digit": "9",
+                "close_digit": "4",
+                "jodi_digit": "94",
+                "declared_at": "2025-12-22 14:48:37",
+                "declared_by": 1,
+                "game_name": "MADHUR DAY "
+            }, {
+                "id": 4341,
+                "game_id": 24,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "479",
+                "close_panna": "558",
+                "open_digit": "0",
+                "close_digit": "8",
+                "jodi_digit": "08",
+                "declared_at": "2025-12-22 12:53:31",
+                "declared_by": 1,
+                "game_name": "MADHUR MORNING "
+            }, {
+                "id": 4353,
+                "game_id": 34,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "158",
+                "close_panna": "288",
+                "open_digit": "4",
+                "close_digit": "8",
+                "jodi_digit": "48",
+                "declared_at": "2025-12-22 22:40:39",
+                "declared_by": 1,
+                "game_name": "MADHUR NIGHT "
+            }, {
+                "id": 4358,
+                "game_id": 39,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "250",
+                "close_panna": "399",
+                "open_digit": "7",
+                "close_digit": "1",
+                "jodi_digit": "71",
+                "declared_at": "2025-12-23 00:12:12",
+                "declared_by": 1,
+                "game_name": "MAIN BAZAR"
+            }, {
+                "id": 4347,
+                "game_id": 29,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "370",
+                "close_panna": "350",
+                "open_digit": "0",
+                "close_digit": "8",
+                "jodi_digit": "08",
+                "declared_at": "2025-12-22 17:11:49",
+                "declared_by": 1,
+                "game_name": "MILAN DAY "
+            }, {
+                "id": 4340,
+                "game_id": 22,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "480",
+                "close_panna": "459",
+                "open_digit": "2",
+                "close_digit": "8",
+                "jodi_digit": "28",
+                "declared_at": "2025-12-22 11:44:16",
+                "declared_by": 1,
+                "game_name": "MILAN MORNING "
+            }, {
+                "id": 4355,
+                "game_id": 36,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "699",
+                "close_panna": "259",
+                "open_digit": "4",
+                "close_digit": "6",
+                "jodi_digit": "46",
+                "declared_at": "2025-12-22 23:16:35",
+                "declared_by": 1,
+                "game_name": "MILAN NIGHT "
+            }, {
+                "id": 4346,
+                "game_id": 28,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "200",
+                "close_panna": "123",
+                "open_digit": "2",
+                "close_digit": "6",
+                "jodi_digit": "26",
+                "declared_at": "2025-12-22 15:25:43",
+                "declared_by": 1,
+                "game_name": "RAJAN DAY "
+            }, {
+                "id": 4349,
+                "game_id": 30,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "278",
+                "close_panna": "780",
+                "open_digit": "7",
+                "close_digit": "5",
+                "jodi_digit": "75",
+                "declared_at": "2025-12-22 17:21:32",
+                "declared_by": 1,
+                "game_name": "RAJDHANI DAY "
+            }, {
+                "id": 4357,
+                "game_id": 38,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "220",
+                "close_panna": "470",
+                "open_digit": "4",
+                "close_digit": "1",
+                "jodi_digit": "41",
+                "declared_at": "2025-12-22 23:54:28",
+                "declared_by": 2677,
+                "game_name": "RAJDHANI NIGHT "
+            }, {
+                "id": 4342,
+                "game_id": 25,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "244",
+                "close_panna": "267",
+                "open_digit": "0",
+                "close_digit": "5",
+                "jodi_digit": "05",
+                "declared_at": "2025-12-22 12:53:12",
+                "declared_by": 1,
+                "game_name": "SRIDEVI "
+            }, {
+                "id": 4352,
+                "game_id": 33,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "269",
+                "close_panna": "489",
+                "open_digit": "7",
+                "close_digit": "1",
+                "jodi_digit": "71",
+                "declared_at": "2025-12-22 20:29:04",
+                "declared_by": 1,
+                "game_name": "SRIDEVI NIGHT "
+            }, {
+                "id": 4350,
+                "game_id": 31,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "129",
+                "close_panna": "379",
+                "open_digit": "2",
+                "close_digit": "9",
+                "jodi_digit": "29",
+                "declared_at": "2025-12-22 17:53:30",
+                "declared_by": 1,
+                "game_name": "SUPREME DAY "
+            }, {
+                "id": 4354,
+                "game_id": 35,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "349",
+                "close_panna": "150",
+                "open_digit": "6",
+                "close_digit": "6",
+                "jodi_digit": "66",
+                "declared_at": "2025-12-22 22:53:21",
+                "declared_by": 1,
+                "game_name": "SUPREME NIGHT "
+            }, {
+                "id": 4344,
+                "game_id": 26,
+                "result_date": "2025-12-22",
+                "session": "close",
+                "open_panna": "560",
+                "close_panna": "900",
+                "open_digit": "1",
+                "close_digit": "9",
+                "jodi_digit": "19",
+                "declared_at": "2025-12-22 14:10:18",
+                "declared_by": 1,
+                "game_name": "TIME BAZAR "
+            }, {
+                "id": 4333,
+                "game_id": 23,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "347",
+                "close_panna": "890",
+                "open_digit": "4",
+                "close_digit": "7",
+                "jodi_digit": "47",
+                "declared_at": "2025-12-21 14:47:40",
+                "declared_by": 2677,
+                "game_name": "KALYAN MORNING "
+            }, {
+                "id": 4329,
+                "game_id": 21,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "457",
+                "close_panna": "789",
+                "open_digit": "6",
+                "close_digit": "4",
+                "jodi_digit": "64",
+                "declared_at": "2025-12-21 11:32:53",
+                "declared_by": 2677,
+                "game_name": "KARNATAKA DAY"
+            }, {
+                "id": 4334,
+                "game_id": 27,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "137",
+                "close_panna": "356",
+                "open_digit": "1",
+                "close_digit": "4",
+                "jodi_digit": "14",
+                "declared_at": "2025-12-21 14:47:23",
+                "declared_by": 2677,
+                "game_name": "MADHUR DAY "
+            }, {
+                "id": 4332,
+                "game_id": 24,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "478",
+                "close_panna": "577",
+                "open_digit": "9",
+                "close_digit": "9",
+                "jodi_digit": "99",
+                "declared_at": "2025-12-21 12:42:04",
+                "declared_by": 2677,
+                "game_name": "MADHUR MORNING "
+            }, {
+                "id": 4330,
+                "game_id": 22,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "669",
+                "close_panna": "789",
+                "open_digit": "1",
+                "close_digit": "4",
+                "jodi_digit": "14",
+                "declared_at": "2025-12-21 11:41:37",
+                "declared_by": 2677,
+                "game_name": "MILAN MORNING "
+            }, {
+                "id": 4335,
+                "game_id": 28,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "567",
+                "close_panna": "260",
+                "open_digit": "8",
+                "close_digit": "8",
+                "jodi_digit": "88",
+                "declared_at": "2025-12-21 15:03:03",
+                "declared_by": 2677,
+                "game_name": "RAJAN DAY "
+            }, {
+                "id": 4331,
+                "game_id": 25,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "568",
+                "close_panna": "279",
+                "open_digit": "9",
+                "close_digit": "8",
+                "jodi_digit": "98",
+                "declared_at": "2025-12-21 12:44:32",
+                "declared_by": 2677,
+                "game_name": "SRIDEVI "
+            }, {
+                "id": 4337,
+                "game_id": 33,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "789",
+                "close_panna": "237",
+                "open_digit": "4",
+                "close_digit": "2",
+                "jodi_digit": "42",
+                "declared_at": "2025-12-21 20:34:13",
+                "declared_by": 2677,
+                "game_name": "SRIDEVI NIGHT "
+            }, {
+                "id": 4336,
+                "game_id": 31,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "278",
+                "close_panna": "578",
+                "open_digit": "7",
+                "close_digit": "0",
+                "jodi_digit": "70",
+                "declared_at": "2025-12-21 17:43:40",
+                "declared_by": 1,
+                "game_name": "SUPREME DAY "
+            }, {
+                "id": 4338,
+                "game_id": 35,
+                "result_date": "2025-12-21",
+                "session": "close",
+                "open_panna": "679",
+                "close_panna": "345",
+                "open_digit": "2",
+                "close_digit": "2",
+                "jodi_digit": "22",
+                "declared_at": "2025-12-21 22:58:14",
+                "declared_by": 1,
+                "game_name": "SUPREME NIGHT "
+            }];
+
+            // Group results by game
+            const resultsByGame = {};
+            results.forEach(result => {
+                if (!resultsByGame[result.game_name]) {
+                    resultsByGame[result.game_name] = [];
+                }
+                resultsByGame[result.game_name].push(result);
+            });
+
+            // Create market cards for each game
+            Object.keys(resultsByGame).forEach(gameName => {
+                const gameResults = resultsByGame[gameName];
+
+                const marketCard = document.createElement('div');
+                marketCard.className = 'market-card';
+
+                const marketHeader = document.createElement('div');
+                marketHeader.className = 'market-header';
+                marketHeader.innerHTML = `<h3>${gameName}</h3>`;
+
+                const marketBody = document.createElement('div');
+                marketBody.className = 'market-body';
+
+                // Add results for this game
+                gameResults.forEach(result => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'result-item';
+
+                    const date = new Date(result.result_date);
+                    const today = new Date();
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+
+                    let dateText = '';
+                    if (date.toDateString() === today.toDateString()) {
+                        dateText = 'Today';
+                    } else if (date.toDateString() === yesterday.toDateString()) {
+                        dateText = 'Yesterday';
+                    } else {
+                        dateText = date.toLocaleDateString('en-IN', {
+                            day: 'numeric',
+                            month: 'short'
+                        });
+                    }
+
+                    const openPanna = result.open_panna || result.open_digit || 'XXX';
+                    const closePanna = result.close_panna || result.close_digit || 'XXX';
+                    const jodiDigit = result.jodi_digit || 'XX';
+
+                    const resultNumbers = document.createElement('div');
+                    resultNumbers.className = 'result-numbers';
+                    resultNumbers.innerHTML = `
+                        ${openPanna}
+                        <span class="jodi-digit">${jodiDigit}</span>
+                        ${closePanna}
+                    `;
+
+                    resultItem.innerHTML = `<span class="result-date">${dateText}</span>`;
+                    resultItem.appendChild(resultNumbers);
+
+                    marketBody.appendChild(resultItem);
+                });
+
+                marketCard.appendChild(marketHeader);
+                marketCard.appendChild(marketBody);
+                resultsContainer.appendChild(marketCard);
+            });
+
+            // Set WhatsApp number
+            document.getElementById('whatsapp-number').textContent = '+918503982667';
+        });
+    </script>
+</body>
+
+<!-- Mirrored from rajanmatka.net/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 23 Dec 2025 16:37:11 GMT -->
+
+</html>
