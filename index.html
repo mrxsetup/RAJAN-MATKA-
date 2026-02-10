@@ -3,123 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MTK APP - Premium Prediction</title>
+<title>Premium Prediction App</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-* {
-    box-sizing: border-box;
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#000428,#004e92);
+color:white;
+text-align:center;
 }
 
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg,#080808,#1a1a1a,#0c0c0c);
-    color: white;
-    text-align: center;
+.container{
+max-width:420px;
+margin:auto;
+padding:20px;
 }
 
-/* MAIN CONTAINER */
-.container {
-    padding: 30px 15px 130px;
+.logo{
+font-size:24px;
+font-weight:800;
+margin-bottom:15px;
+color:#FFD700;
 }
 
-/* TITLE */
-h1 {
-    font-size: 26px;
-    margin-bottom: 8px;
+.hero-img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
 }
 
-.subtitle {
-    font-size: 15px;
-    opacity: 0.85;
-    margin-bottom: 18px;
+.download-btn{
+display:block;
+background:#FFD700;
+color:black;
+font-weight:800;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+margin-top:10px;
+box-shadow:0 0 15px #FFD700;
+animation:pulse 1.5s infinite;
 }
 
-/* DOWNLOAD BUTTON */
-.download-btn {
-    display: inline-block;
-    background: #ffd700;
-    color: black;
-    padding: 14px 28px;
-    border-radius: 9px;
-    font-weight: bold;
-    font-size: 18px;
-    text-decoration: none;
-    transition: 0.2s;
-    animation: pulse 1.5s infinite;
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
 }
 
-.download-btn:hover {
-    transform: scale(1.05);
+.trust-text{
+margin-top:10px;
+font-weight:700;
+letter-spacing:0.6px;
+opacity:0.95;
 }
 
-/* BUTTON PULSE */
-@keyframes pulse {
-    0% {transform: scale(1);}
-    50% {transform: scale(1.08);}
-    100% {transform: scale(1);}
+#live-users{
+margin-top:12px;
+font-weight:800;
+color:#FFD700;
 }
 
-/* TRUST TEXT */
-.trust-text {
-    margin-top: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    opacity: 0.95;
+.social-btn{
+display:block;
+margin-top:10px;
+padding:12px;
+border-radius:40px;
+background:#25D366;
+color:white;
+text-decoration:none;
+font-weight:700;
 }
 
-/* LIVE USERS */
-.live-users {
-    margin-top: 18px;
-    font-size: 17px;
-    font-weight: bold;
-    color: #00ff9c;
+.telegram{
+background:#0088cc;
 }
 
-/* STICKY BAR */
-.sticky-download {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: black;
-    padding: 12px;
-    border-top: 2px solid #ffd700;
+.floating{
+position:fixed;
+bottom:15px;
+right:15px;
+background:#25D366;
+padding:12px 16px;
+border-radius:50px;
+color:white;
+font-weight:700;
+text-decoration:none;
+box-shadow:0 0 12px #25D366;
 }
 
-.sticky-download a {
-    display: block;
-    background: #ffd700;
-    padding: 14px;
-    font-weight: bold;
-    border-radius: 8px;
-    text-decoration: none;
-    color: black;
-    font-size: 17px;
-}
-
-/* WINNING POPUP */
-.popup {
-    position: fixed;
-    bottom: 95px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111;
-    border: 2px solid gold;
-    padding: 12px 20px;
-    border-radius: 12px;
-    font-size: 15px;
-    display: none;
-    animation: slideUp 0.5s ease;
-    box-shadow: 0 0 10px rgba(255,215,0,0.6);
-}
-
-/* POPUP ANIMATION */
-@keyframes slideUp {
-    from {opacity:0; transform: translate(-50%,25px);}
-    to {opacity:1; transform: translate(-50%,0);}
+#winPopup{
+position:fixed;
+top:20px;
+right:20px;
+background:#008B8B;
+color:white;
+padding:12px 18px;
+border-radius:12px;
+z-index:9999;
+display:none;
+font-weight:800;
 }
 </style>
 </head>
@@ -127,66 +113,56 @@ h1 {
 <body>
 
 <div class="container">
-    <h1>🔥 MTK APP - Premium Prediction</h1>
-    <div class="subtitle">India's Most Trusted Prediction Platform</div>
 
-    <!-- DOWNLOAD BUTTON -->
-    <a href="MTKAAPK.apk" class="download-btn" download>
-        <i class="fas fa-download"></i> Download APK
-    </a>
+<div class="logo">🔥 PREMIUM CRICKET PREDICTIONS</div>
 
-    <!-- TRUST LINE -->
-    <div class="trust-text">
-        100% LEGAL II VIRUS-FREE II 24*7 SUPPORT
-    </div>
+<img src="https://i.imgur.com/6X4VbQp.jpg" class="hero-img">
 
-    <!-- LIVE USERS -->
-    <div class="live-users" id="liveUsers">
-        🔴 Live Users: 2,345
-    </div>
+<a href="MTKAAPK.apk" class="download-btn" download>
+<i class="fas fa-download"></i> DOWNLOAD APK
+</a>
+
+<div class="trust-text">
+100% LEGAL II VIRUS-FREE II 24*7 SUPPORT
 </div>
 
-<!-- WINNING POPUP -->
-<div class="popup" id="winPopup">
-    🎉 Someone won ₹8,250 just now!
+<div id="live-users">
+🔥 Live Users: <span id="userCount">1287</span>
 </div>
 
-<!-- STICKY DOWNLOAD -->
-<div class="sticky-download">
-    <a href="MTKAAPK.apk" download>
-        <i class="fas fa-download"></i> Download MTK APP Now
-    </a>
+<a href="https://wa.me/919999999999" class="social-btn">
+<i class="fab fa-whatsapp"></i> Join WhatsApp Group
+</a>
+
+<a href="https://t.me/example" class="social-btn telegram">
+<i class="fab fa-telegram"></i> Join Telegram Channel
+</a>
+
+</div>
+
+<a href="https://wa.me/919999999999" class="floating">
+💬 Chat on WhatsApp
+</a>
+
+<div id="winPopup">
+🎉 Someone Won ₹<span id="winAmount"></span>
 </div>
 
 <script>
-// LIVE USER COUNTER
-let users = 2345;
-setInterval(() => {
-    users += Math.floor(Math.random() * 6) + 1;
-    document.getElementById("liveUsers").innerHTML = 
-        "🔴 Live Users: " + users.toLocaleString();
-}, 2500);
+// Live Users Counter
+setInterval(()=>{
+let count = document.getElementById('userCount');
+count.innerText = 1200 + Math.floor(Math.random()*600);
+},3000);
 
-// WINNING POPUP DATA
-let winnings = [1250, 2400, 5200, 8750, 13400, 6500, 9200, 15800, 4300];
-
-// WINNING POPUP LOOP
-setInterval(() => {
-    let amount = winnings[Math.floor(Math.random() * winnings.length)];
-    let popup = document.getElementById("winPopup");
-
-    popup.innerHTML = "🎉 Someone won ₹" + amount.toLocaleString() + " just now!";
-    popup.style.display = "block";
-
-    setTimeout(() => {
-        popup.style.display = "none";
-    }, 3500);
-}, 7000);
-
-// AUTO APK REDIRECT
-setTimeout(() => {
-    window.location.href = "MTKAAPK.apk";
-}, 8000);
+// Winning Popup
+setInterval(()=>{
+let popup = document.getElementById("winPopup");
+let amt = document.getElementById("winAmount");
+amt.innerText = 5000 + Math.floor(Math.random()*50000);
+popup.style.display="block";
+setTimeout(()=>popup.style.display="none",3000);
+},6000);
 </script>
 
 </body>
